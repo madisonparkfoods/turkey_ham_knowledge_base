@@ -64,12 +64,6 @@ Proprietary, free to use. See [LICENSE](LICENSE). "Madison Park Foods", "Chairma
 
 ## Install
 
-```bash
-# Claude Code
-claude plugin marketplace add madisonparkfoods/turkey_ham_knowledge_base    # or a local path to holiday-feast-marketplace
-claude plugin install madison-park-holiday-feast@holiday-feast-marketplace
-
-# Codex / ChatGPT
-codex plugin marketplace add madisonparkfoods/turkey_ham_knowledge_base
-codex plugin add madison-park-holiday-feast@holiday-feast-marketplace
-```
+- **Claude Code:** add the plugin marketplace `madisonparkfoods/turkey_ham_knowledge_base`, then install `madison-park-holiday-feast` from it. See the Claude Code documentation on installing plugins for the exact steps.
+- **Codex / ChatGPT:** add the same marketplace in Codex, or install the plugin from the ChatGPT plugin directory once it's listed. See OpenAI's plugin documentation.
+- **Gemini CLI:** install the extension from this repository following the Gemini CLI extensions documentation.
