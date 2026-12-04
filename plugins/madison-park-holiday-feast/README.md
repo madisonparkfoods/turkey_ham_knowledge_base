@@ -55,7 +55,7 @@ In Claude Code, skills are namespaced, e.g. `/madison-park-holiday-feast:turkey-
 
 - Support: https://madisonparkfoods.com/contact/
 - Privacy policy: https://madisonparkfoods.com/privacy-policy/
-- Terms of service: https://madisonparkfoods.com/privacy-policy/
+- Terms of use: the [LICENSE](LICENSE) in this folder (https://github.com/madisonparkfoods/turkey_ham_knowledge_base/blob/main/plugins/madison-park-holiday-feast/LICENSE)
 - Madison Park Foods: https://madisonparkfoods.com/
 
 ## License
@@ -64,12 +64,6 @@ Proprietary, free to use. See [LICENSE](LICENSE). "Madison Park Foods", "Chairma
 
 ## Install
 
-```bash
-# Claude Code
-claude plugin marketplace add madisonparkfoods/turkey_ham_knowledge_base    # or a local path to holiday-feast-marketplace
-claude plugin install madison-park-holiday-feast@holiday-feast-marketplace
-
-# Codex / ChatGPT
-codex plugin marketplace add madisonparkfoods/turkey_ham_knowledge_base
-codex plugin add madison-park-holiday-feast@holiday-feast-marketplace
-```
+- **Claude Code:** add the plugin marketplace `madisonparkfoods/turkey_ham_knowledge_base`, then install `madison-park-holiday-feast` from it. See the Claude Code documentation on installing plugins for the exact steps.
+- **Codex / ChatGPT:** add the same marketplace in Codex, or install the plugin from the ChatGPT plugin directory once it's listed. See OpenAI's plugin documentation.
+- **Gemini CLI:** install the extension from this repository following the Gemini CLI extensions documentation.
