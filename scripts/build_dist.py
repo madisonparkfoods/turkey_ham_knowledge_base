@@ -12,7 +12,10 @@ Produces:
   dist/gemini/<plugin>.zip    the Gemini CLI extension, gemini-extension.json at the
                               archive root, to attach to a GitHub release
   dist/claude/<plugin>/       a Claude-only copy of the plugin (Claude manifest,
-                              README, LICENSE, SKILL.md files and references/), for
+                              README, LICENSE, SKILL.md files, and in references/
+                              only the files each SKILL.md names; a skill that
+                              names 00-index.md keeps all of them), kept under
+                              500 KiB of non-image text, for
                               the Claude directory, which refuses files outside its
                               allowed list from organizations that aren't Verified
 
@@ -23,6 +26,7 @@ has no OS junk files. Warns
 about TODO placeholders that must be filled in before directory submission.
 """
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -44,14 +48,30 @@ GEMINI_SKIP = {".claude-plugin", ".codex-plugin"}
 CLAUDE_TOP = {".claude-plugin", "skills", "README.md", "LICENSE"}
 
 
-def claude_file(rel: Path) -> bool:
+CLAUDE_TEXT_LIMIT = 500 * 1024  # non-Verified organizations: at most 500 KiB of non-image files
+REF_NAME = re.compile(r"\b(?:\d{2}-[a-z0-9-]+|sources)\.md\b")
+
+
+def claude_refs(skill: Path) -> set[str] | None:
+    """Reference files a skill's SKILL.md names, or None for all of them.
+
+    A skill that points at the index (00-index.md) gets the whole knowledge base.
+    """
+    names = set(REF_NAME.findall((skill / "SKILL.md").read_text()))
+    return None if "00-index.md" in names else names
+
+
+def claude_file(rel: Path, refs: dict[str, set[str] | None]) -> bool:
     """True for files the Claude directory bundle keeps."""
     if rel.parts[0] not in CLAUDE_TOP:
         return False
     if rel.parts[0] == "skills":
-        # skills/<name>/SKILL.md and skills/<name>/references/*.md only
-        return rel.name == "SKILL.md" and len(rel.parts) == 3 or (
-            len(rel.parts) == 4 and rel.parts[2] == "references" and rel.suffix == ".md")
+        if len(rel.parts) == 3:
+            return rel.name == "SKILL.md"
+        if len(rel.parts) == 4 and rel.parts[2] == "references" and rel.suffix == ".md":
+            wanted = refs.get(rel.parts[1])
+            return wanted is None or rel.name in wanted
+        return False
     return True
 
 
@@ -124,14 +144,20 @@ def main() -> int:
     print(f"dist/gemini/{out.name}")
 
     claude = DIST / "claude" / PLUGIN.name
-    count = 0
+    refs = {s.name: claude_refs(s) for s in (PLUGIN / "skills").iterdir() if (s / "SKILL.md").exists()}
+    count = text = 0
     for f in sorted(PLUGIN.rglob("*")):
         rel = f.relative_to(PLUGIN)
-        if f.is_file() and claude_file(rel):
+        if f.is_file() and claude_file(rel, refs):
             (claude / rel).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(f, claude / rel)
             count += 1
-    print(f"dist/claude/{PLUGIN.name}/ ({count} files)")
+            if f.suffix.lower() not in {".png", ".jpg", ".jpeg", ".gif", ".webp"}:
+                text += f.stat().st_size
+    print(f"dist/claude/{PLUGIN.name}/ ({count} files, {text / 1024:.0f} / {CLAUDE_TEXT_LIMIT // 1024} KiB of text)")
+    if text > CLAUDE_TEXT_LIMIT:
+        print("The Claude directory copy has more than 500 KiB of non-image files.", file=sys.stderr)
+        return 1
 
     gpt = DIST / "custom-gpt"
     (gpt / "knowledge").mkdir(parents=True)
