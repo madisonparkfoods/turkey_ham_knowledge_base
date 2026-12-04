@@ -11,6 +11,10 @@ Produces:
   dist/plugin/<plugin>.zip    the whole plugin folder, for the OpenAI plugin portal
   dist/gemini/<plugin>.zip    the Gemini CLI extension, gemini-extension.json at the
                               archive root, to attach to a GitHub release
+  dist/claude/<plugin>/       a Claude-only copy of the plugin (Claude manifest,
+                              README, LICENSE, SKILL.md files and references/), for
+                              the Claude directory, which refuses files outside its
+                              allowed list from organizations that aren't Verified
 
 Also checks that skill references are in sync, the Custom GPT
 instructions fit the 8,000-character limit, the plugin's LICENSE copy
@@ -37,6 +41,18 @@ MANIFESTS = [
     PLUGIN / "gemini-extension.json",
 ]
 GEMINI_SKIP = {".claude-plugin", ".codex-plugin"}
+CLAUDE_TOP = {".claude-plugin", "skills", "README.md", "LICENSE"}
+
+
+def claude_file(rel: Path) -> bool:
+    """True for files the Claude directory bundle keeps."""
+    if rel.parts[0] not in CLAUDE_TOP:
+        return False
+    if rel.parts[0] == "skills":
+        # skills/<name>/SKILL.md and skills/<name>/references/*.md only
+        return rel.name == "SKILL.md" and len(rel.parts) == 3 or (
+            len(rel.parts) == 4 and rel.parts[2] == "references" and rel.suffix == ".md")
+    return True
 
 
 def main() -> int:
@@ -106,6 +122,16 @@ def main() -> int:
             if f.is_file() and rel.parts[0] not in GEMINI_SKIP:
                 z.write(f, rel)
     print(f"dist/gemini/{out.name}")
+
+    claude = DIST / "claude" / PLUGIN.name
+    count = 0
+    for f in sorted(PLUGIN.rglob("*")):
+        rel = f.relative_to(PLUGIN)
+        if f.is_file() and claude_file(rel):
+            (claude / rel).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(f, claude / rel)
+            count += 1
+    print(f"dist/claude/{PLUGIN.name}/ ({count} files)")
 
     gpt = DIST / "custom-gpt"
     (gpt / "knowledge").mkdir(parents=True)

@@ -41,7 +41,7 @@ The plugin folder is `plugins/madison-park-holiday-feast/`. The Claude and OpenA
 ## Submitting to the Claude plugin directory
 
 1. In the developer portal at https://claude.ai/directory/manage, select **Submit new**, then **Plugin bundle**.
-2. For **Source**, enter the GitHub repository with the plugin path `plugins/madison-park-holiday-feast`. The marketplace has only one plugin, but submit the plugin folder, not the repository root.
+2. For **Source**, enter the GitHub repository with the plugin path `dist/claude/madison-park-holiday-feast`. That's a Claude-only copy built by `build_dist.py`, with just the Claude manifest, README, LICENSE, the `SKILL.md` files and their `references/`. Don't submit `plugins/madison-park-holiday-feast`. On 2026-12-04 the directory refused version 53.0.3 from that folder with "Files outside the allowed list accepted only from Verified organizations". That folder also holds the OpenAI and Gemini manifests, `agents/openai.yaml`, `GEMINI.md`, `knowledge/` and the PNG artwork.
 3. Select **Validate**. Fix every **Blocking** finding, push the fix, then select **Re-validate**.
 4. Submit. The plugin goes through a security scan, and possibly a reviewer, before it lists. Agree to the Software Directory Terms when the portal asks.
 
@@ -57,7 +57,7 @@ The plugin folder is `plugins/madison-park-holiday-feast/`. The Claude and OpenA
 There's no submission form. The gallery at https://geminicli.com/extensions crawls GitHub every day.
 
 1. Make the repository public, and add the topic `gemini-cli-extension` in its **About** section.
-2. Run `python3 scripts/build_dist.py`. Create a GitHub release with a tag matching the version (for example `v53.0.3` for version `53.0.3`), mark it **Latest**, and attach `dist/gemini/madison-park-holiday-feast.zip` as its only asset. The manifest has to be at the root of the repository or the release archive. Here it's one folder down, so the archive is what Gemini CLI uses.
+2. Run `python3 scripts/build_dist.py`. Create a GitHub release with a tag matching the version (for example `v53.0.4` for version `53.0.4`), mark it **Latest**, and attach `dist/gemini/madison-park-holiday-feast.zip` as its only asset. The manifest has to be at the root of the repository or the release archive. Here it's one folder down, so the archive is what Gemini CLI uses.
 3. The extension appears once it passes the gallery's validation, which isn't documented. Users install with `gemini extensions install https://github.com/madisonparkfoods/turkey_ham_knowledge_base`, and later releases reach them through `gemini extensions update`, which checks the Latest release rather than the `version` field.
 
 ## Custom GPT (GPT Store)
