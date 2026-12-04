@@ -55,7 +55,7 @@ In Claude Code, skills are namespaced, e.g. `/madison-park-holiday-feast:turkey-
 
 - Support: https://madisonparkfoods.com/contact/
 - Privacy policy: https://madisonparkfoods.com/privacy-policy/
-- Terms of service: https://madisonparkfoods.com/privacy-policy/
+- Terms of use: the [LICENSE](LICENSE) in this folder (https://github.com/madisonparkfoods/turkey_ham_knowledge_base/blob/main/plugins/madison-park-holiday-feast/LICENSE)
 - Madison Park Foods: https://madisonparkfoods.com/
 
 ## License

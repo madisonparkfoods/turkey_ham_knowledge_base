@@ -1,6 +1,6 @@
 # Publishing checklist
 
-This covers what's still needed before submitting `madison-park-holiday-feast` to the Claude plugin directory, the OpenAI (ChatGPT/Codex) plugin directory and the Gemini CLI extension gallery. Requirements were checked on 2026-11-02 against the docs linked at the bottom. Re-check them before submitting.
+This covers what's still needed before submitting `madison-park-holiday-feast` to the Claude plugin directory, the OpenAI (ChatGPT/Codex) plugin directory and the Gemini CLI extension gallery. Requirements were checked on 2026-11-02, and the OpenAI category, version and Gemini rules again on 2026-12-04, against the docs linked at the bottom. Re-check them before submitting.
 
 The plugin folder is `plugins/madison-park-holiday-feast/`. The Claude and OpenAI directories read the plugin's manifest, README and LICENSE from there. Gemini CLI reads them from a release archive built from it.
 
@@ -29,12 +29,12 @@ The plugin folder is `plugins/madison-park-holiday-feast/`. The Claude and OpenA
 
 ## To do before submitting (you)
 
-- [ ] **Support, privacy and terms URLs.** Replace each `TODO-replace-with-…` value in `plugins/madison-park-holiday-feast/.codex-plugin/plugin.json` (`supportURL`, `privacyPolicyURL`, `termsOfServiceURL`) and in the plugin README's "Support and privacy" section. Each must be an HTTPS link to a real page on madisonparkfoods.com or another site you control. The Anthropic Software Directory Policy also asks for a clear privacy policy link and verified support contact information. `build_dist.py` warns until every placeholder is gone.
-- [ ] **Legal review of `LICENSE`.** I drafted it as a starting point, not legal advice. Check especially that section 2 still allows the directories to distribute the plugin.
+- [x] **Support, privacy and terms URLs.** `supportURL` is https://madisonparkfoods.com/contact/ and `privacyPolicyURL` is https://madisonparkfoods.com/privacy-policy/ (both checked live on 2026-12-04). madisonparkfoods.com has no terms page, so `termsOfServiceURL` and the README point to the plugin's `LICENSE` on GitHub, which serves as the terms of use. If you publish a terms page on the site later, switch both to it.
+- [ ] **Legal review of `LICENSE`.** I drafted it as a starting point, not legal advice. On 2026-12-04 Gemini CLI was added to section 1, and section 2 gained a paragraph letting the directory operators (Anthropic, OpenAI, Google) host, scan, package and distribute the official listing. Have a lawyer confirm that wording.
 - [x] **Promotional balance.** The Anthropic Software Directory Policy (section 4C) excludes software that "exists primarily as an advertising or promotional vehicle". On 2026-11-02 the knowledge base was trimmed back to product mentions that help the cook. Products appear only where a seasoning is used, with honest trade-offs in `16-madison-park-foods.md` and the `madison-park-pairing` skill. Keep it that way: cooking guidance first, products only where they help.
-- [ ] **OpenAI category.** OpenAI doesn't publish its allowed `category` values. Confirm in the dashboard that `Lifestyle` exists, or pick the closest one.
-- [ ] **Gemini test install.** Install Gemini CLI, run `gemini extensions install ./plugins/madison-park-holiday-feast`, check that the eight skills appear (`/skills list`) and try a prompt.
-- [ ] **Version.** Bump `version` in all three plugin manifests and in `.claude-plugin/marketplace.json` for any change after the first submission.
+- [x] **OpenAI category.** Set to `Other` in `.codex-plugin/plugin.json` and `.agents/plugins/marketplace.json`. `Lifestyle` isn't allowed. OpenAI's submission-errors page lists the allowed values: Productivity, Creativity, Developer Tools, Business & Operations, Data & Analytics, Communication, Education & Research, Security, Finance, Healthcare, Travel, Entertainment, Other.
+- [ ] **Gemini test prompt.** On 2026-12-04, Gemini CLI 0.72.0 installed `dist/gemini/madison-park-holiday-feast.zip` (unzipped) cleanly, and `gemini skills list` showed all eight skills. What's left is trying a prompt while signed in to Gemini.
+- [ ] **Version.** Versions must be plain semantic versions such as `53.0.2`, with no `v` prefix, because OpenAI rejects anything else. Bump `version` in all three plugin manifests and in `.claude-plugin/marketplace.json` for any change after the first submission.
 - [ ] **Commit and push** to `madisonparkfoods/turkey_ham_knowledge_base`, with this folder as the repository root.
 - [ ] **Existing installs.** Anyone who installed the old `holiday-feast` from this marketplace has to uninstall it and install `madison-park-holiday-feast@holiday-feast-marketplace`. Skill commands are now `/madison-park-holiday-feast:<skill>`.
 
@@ -57,7 +57,7 @@ The plugin folder is `plugins/madison-park-holiday-feast/`. The Claude and OpenA
 There's no submission form. The gallery at https://geminicli.com/extensions crawls GitHub every day.
 
 1. Make the repository public, and add the topic `gemini-cli-extension` in its **About** section.
-2. Run `python3 scripts/build_dist.py`. Create a GitHub release with a tag matching the version (for example `vv53.0.2`), mark it **Latest**, and attach `dist/gemini/madison-park-holiday-feast.zip` as its only asset. The manifest has to be at the root of the repository or the release archive. Here it's one folder down, so the archive is what Gemini CLI uses.
+2. Run `python3 scripts/build_dist.py`. Create a GitHub release with a tag matching the version (for example `v53.0.2` for version `53.0.2`), mark it **Latest**, and attach `dist/gemini/madison-park-holiday-feast.zip` as its only asset. The manifest has to be at the root of the repository or the release archive. Here it's one folder down, so the archive is what Gemini CLI uses.
 3. The extension appears once it passes the gallery's validation, which isn't documented. Users install with `gemini extensions install https://github.com/madisonparkfoods/turkey_ham_knowledge_base`, and later releases reach them through `gemini extensions update`, which checks the Latest release rather than the `version` field.
 
 ## Custom GPT (GPT Store)
